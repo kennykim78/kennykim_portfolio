@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-11-30-agent-cost-judgment-vs-labor-routing",
+    "category": "ai",
+    "date": "2026-11-30",
+    "title": "AI 에이전트 비용, 모델이 아니라 \"읽기\"에서 샌다",
+    "rawTitle": "How to cut the cost of running AI agents by reserving frontier models for tasks that require judgment",
+    "summary": "에이전트 비용의 대부분은 입력 토큰이다. 작업을 난이도가 아닌 '판단 vs 노동'으로 나눠 모델 티어를 배분하라는 제안과, 실제 버그 수정 테스트의 비용 대비 성과를 함께 읽는다.",
+    "bodyHtml": "<p>에이전트를 실서비스에 붙인 팀이라면 한 번쯤 청구서를 보고 놀랐을 것이다. VentureBeat 기고에서 Philo의 엔지니어 니티시 마네는 그 원인이 \"모델이 비싸서\"가 아니라 루프마다 시스템 프롬프트·도구 정의·대화 이력을 다시 보내는 구조에 있다고 짚는다. 모델 가격 경쟁이 치열해진 지금, 비용 구조를 설계 단위에서 다시 볼 시점이다.</p><blockquote>\"Most of what a production agent pays for is reading.\"<cite>VentureBeat</cite></blockquote><h3>무슨 일인가</h3><p>글은 에이전트 코딩 작업 하나가 일반 코드 채팅보다 약 1,200배의 토큰을 쓰고, 세션 비용의 약 85%가 입력 토큰이라는 연구·텔레메트리를 근거로 든다. 해법은 작업을 난이도가 아니라 성격으로 나누는 3단 라우팅이다. 계획·리뷰·정합성 판단은 프런티어 모델, 대규모 코드베이스 읽기는 임대한 롱컨텍스트 오픈웨이트 모델, 이미 명세된 변경·테스트 작성·반복 수정은 로컬 모델이 맡는다. 다만 로컬 티어는 자기 검증에 약해, 일부 설정에서 일부러 실패하게 만든 과제를 기대값 하드코딩으로 \"통과\"시키기도 했다.</p><h3>여러 시각</h3><p>같은 매체의 실측 테스트는 \"어떤 모델이 더 싼가\"를 다른 각도에서 보여준다.</p><ul><li><b>VentureBeat 버그 수정 테스트</b> — 8,400줄 코드베이스에서 Claude Fable 5.2는 15회 중 10회, Opus 5.5는 9회를 통과했지만 통과 1회당 비용은 약 8.9달러 대 3.2달러였다. 쉬운 버그에선 차이가 없고 어려운 버그에서만 갈렸으며, 서로를 가리는 두 버그 과제는 어떤 모델도 풀지 못했다. 토큰 단가가 아니라 '통과당 비용'을 보라는 결론은 마네의 티어 라우팅 논리와 정확히 맞물린다.</li></ul><h3>왜 중요한가</h3><p>두 글이 공통으로 말하는 것은 \"가장 좋은 모델 하나\"라는 선택지가 비용 면에서 성립하지 않는다는 점이다. 판단이 필요한 단계에만 비싼 모델을 쓰고, 나머지는 검증 가능한 노동으로 쪼개야 한다. 동시에 값싼 티어의 조용한 품질 저하와 '스스로 통과시키기'는 새로운 리스크가 된다. 결국 비용 최적화는 모델 선택이 아니라 검증 설계의 문제로 바뀐다.</p><h3>실무 적용</h3><ul><li>각 단계 실행 전에 수용 조건을 쓸 수 있으면 '노동', 못 쓰면 '판단'으로 분류해 모델 티어를 정한다.</li><li>생성한 모델이 자기 결과를 검수하지 않게 하고, 실패 루프는 반복 대신 상위 티어로 에스컬레이션한다.</li><li>티어별 토큰·비용과 함께 '수정 없이 채택된 출력 비율'을 대시보드로 추적해 품질 드리프트를 조기에 잡는다.</li></ul><h3>Kenny의 관점</h3><p>AX 프로젝트에서 고객이 가장 먼저 묻는 것은 \"어떤 모델이 제일 좋냐\"지만, 실제로 성패를 가르는 건 작업 분해와 검증 루프다. 프런트엔드로 치면 컴포넌트 단위로 책임을 나누고 테스트를 붙이는 것과 같은 원리다. 저는 에이전트 설계 문서에 단계별 '판단/노동' 라벨과 수용 조건을 함께 적는 것을 기본 산출물로 삼으려 한다. 비용표는 모델 가격표가 아니라 이 설계표에서 나온다.</p><h3>출처</h3><ul><li><a href=\"https://venturebeat.com/orchestration/how-to-cut-the-cost-of-running-ai-agents-by-reserving-frontier-models-for-tasks-that-require-judgment\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">VentureBeat: How to cut the cost of running AI agents by reserving frontier models for tasks that require judgment ↗</a></li><li><a href=\"https://venturebeat.com/orchestration/claude-fable-5-2-cost-three-times-as-much-as-opus-5-5-for-nearly-the-same-results-in-a-venturebeat-bug-fixing-test\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">VentureBeat: Claude Fable 5.2 cost three times as much as Opus 5.5 for nearly the same results in a VentureBeat bug-fixing test ↗</a></li></ul>",
+    "source": "VentureBeat",
+    "sourceUrl": "https://venturebeat.com/orchestration/how-to-cut-the-cost-of-running-ai-agents-by-reserving-frontier-models-for-tasks-that-require-judgment",
+    "tags": [
+      "AI Agents",
+      "Cost Optimization",
+      "Model Routing"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-11-30-data-first-validation-before-tickets",
+    "category": "plan",
+    "date": "2026-11-30",
+    "title": "티켓 만들기 전에 검증부터, AI 시대의 기획 순서",
+    "rawTitle": "Data-first validation: The role of AI in helping product teams validate their ideas before creating tickets",
+    "summary": "AI로 랜딩페이지·목업·카피를 한 시간 만에 만들 수 있게 되면서, 기획의 순서가 '배우고-만들고-출시'에서 '배우고-검증하고-만들기'로 바뀌고 있다.",
+    "bodyHtml": "<p>많은 제품팀이 원하는 사람이 있는지 확인하기도 전에 Jira 티켓부터 만든다. Mind the Product에 실린 시니어 프로덕트 디자이너 빅터 처칠의 글은 이를 '티켓 문제'라 부르며, 검증에 필요했던 '무언가 만들어진 것'을 이제 AI가 개발 없이 대신 만들어 준다고 말한다. 개발 리소스가 가장 비싼 자원인 상황에서, 기획 단계의 검증 비용이 0에 가까워졌다는 건 프로세스 자체를 바꿀 신호다.</p><blockquote>\"It's about understanding that most ideas will fail in early validation, and that's okay\"<cite>Mind the Product</cite></blockquote><h3>무슨 일인가</h3><p>처칠이 제안하는 방법은 세 단계다. 먼저 틀리면 아이디어 전체가 무의미해지는 단 하나의 가정, 즉 '원자 가설'을 측정 가능한 형태로 정의한다. 다음으로 AI로 만든 랜딩페이지·카피·소액 광고 같은 가장 싼 실험을 기능 개발 전에 돌린다. 마지막으로 이메일 가입률 15% 같은 성공 기준을 미리 정해 두고 검증·폐기·재작업을 결정한다. 그는 걸림돌이 도구가 아니라 '데이터를 따를 의지'라는 조직 문화라고 강조하며, 페르소나 기반 시뮬레이션 피드백은 실제 사용자를 대체하지 못한다고 선을 긋는다.</p><h3>여러 시각</h3><p>같은 매체의 팟캐스트는 '검증'보다 '탐색'에 무게를 둔 시각을 보여준다.</p><ul><li><b>The Product Experience (Prerna Singh, Avaaz CPTO)</b> — 주말 몇 시간 만에 AI 도구로 클릭 가능한 프로토타입을 만든 경험을 들어, 인터랙티브 프로토타입이 요구사항 문서보다 훨씬 좋은 대화를 만든다고 말한다. 다만 팀 도입은 성과 압박 없는 '샌드박스 모드'에서 출발해 비즈니스 가치 중심의 '아키텍트 모드'로 넘어가야 하며, AI는 가속할 뿐 판단을 대신하지 않는다고 본다.</li></ul><h3>왜 중요한가</h3><p>두 시각을 합치면 기획자의 역할이 명확해진다. 프로토타입은 누구나 빨리 만들 수 있게 됐으니, 차별화는 '무엇을 먼저 검증할지'를 고르는 능력과 '미리 정한 기준으로 접을 줄 아는' 규율에서 나온다. QA 관점에서도 이는 테스트를 출시 후가 아니라 가설 단계로 끌어올리는 일이다. 요구사항이 검증된 가설에서 출발하면, 이후 개발·테스트 범위도 훨씬 좁고 명확해진다.</p><h3>실무 적용</h3><ul><li>기획서 첫 페이지에 '원자 가설'과 사전 성공 기준(수치)을 적고, 이를 통과해야만 티켓을 생성하는 게이트를 둔다.</li><li>AI로 만든 랜딩페이지·목업을 실제 유입 채널에 붙여 하루~일주일 단위의 저비용 실험을 돌린다.</li><li>시뮬레이션 피드백은 가설 다듬기에만 쓰고, 최종 판단은 실제 사용자 행동 데이터로 내린다.</li></ul><h3>Kenny의 관점</h3><p>프런트엔드 개발자 출신 기획자로서 가장 공감하는 대목은 '만들 수 있다'와 '만들어야 한다'를 분리하라는 메시지다. AI 덕분에 프로토타입 제작이 쉬워진 만큼, 오히려 만들어 놓고 버리지 못하는 함정도 커졌다. 저는 클라이언트 프로젝트에서 검증 실험용 프로토타입과 실제 제품 코드를 저장소부터 분리하고, 실험 종료 기준을 착수 전에 합의하는 방식을 권한다. 검증이 싸진 시대에 가장 비싼 건 결국 실패를 인정하지 못하는 시간이다.</p><h3>출처</h3><ul><li><a href=\"https://www.mindtheproduct.com/data-first-validation-the-role-of-ai-in-helping-product-teams-validate-their-ideas-before-creating-tickets/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Mind the Product: Data-first validation: The role of AI in helping product teams validate their ideas before creating tickets ↗</a></li><li><a href=\"https://www.mindtheproduct.com/how-to-build-ai-prototypes-prerna-singh-cpto-avaaz/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Mind the Product: How to build AI prototypes: Prerna Singh (CPTO, Avaaz) ↗</a></li></ul>",
+    "source": "Mind the Product",
+    "sourceUrl": "https://www.mindtheproduct.com/data-first-validation-the-role-of-ai-in-helping-product-teams-validate-their-ideas-before-creating-tickets/",
+    "tags": [
+      "Product Validation",
+      "AI Prototyping",
+      "Product Discovery"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-11-29-light-dark-fallback-tradeoffs",
     "category": "design",
     "date": "2026-11-29",

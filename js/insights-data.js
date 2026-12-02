@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-12-02-the-way-of-tdd-smurf",
+    "category": "plan",
+    "date": "2026-12-02",
+    "title": "TDD는 습관, SMURF는 지도 — 구글이 말하는 테스트 전략",
+    "rawTitle": "The Way of TDD",
+    "summary": "구글 Testing Blog는 TDD의 레드-그린-리팩터 사이클을 작은 예제로 다시 설명합니다. SMURF 프레임과 함께 읽으면 테스트를 '얼마나'보다 '어떻게 균형 잡을지'가 보입니다.",
+    "bodyHtml": "<p>구글 Testing Blog의 'Tech on the Toilet' 시리즈가 TDD를 다시 다뤘습니다. 새로운 기법은 아니지만, AI가 코드를 대신 쓰는 시대에는 '테스트를 먼저 쓴다'는 규율이 오히려 더 중요해졌습니다. 요구사항을 실행 가능한 문장으로 먼저 고정해 두지 않으면, 빠르게 생성된 코드가 맞는지 확인할 기준이 없기 때문입니다.</p><blockquote>\"TDD also has its limitations and is not a silver bullet!\"<cite>Google Testing Blog</cite></blockquote><h3>무슨 일인가</h3><p>글은 투표 집계 함수에 '기권' 옵션을 추가하는 예제로 사이클을 보여줍니다. 먼저 컴파일조차 되지 않는 실패 테스트를 쓰고, 필요한 만큼만 코드를 고쳐 통과시킨 뒤, 마지막에 Counter로 집계 로직을 정리합니다. 테스트 커버리지 향상, 버그 감소, 몰입 유지 같은 이점을 들면서도 만능은 아니라고 선을 긋는 점이 눈에 띕니다.</p><h3>여러 시각</h3><p>같은 블로그의 다른 글은 '어떤 테스트를 쓸지'라는 다음 질문에 답합니다.</p><ul><li><b>Google Testing Blog (SMURF)</b> — 테스트 피라미드만으로는 부족하며 속도·유지보수성·자원 사용·신뢰성·충실도 다섯 축의 트레이드오프를 따져야 한다고 봅니다. TDD가 개발 리듬이라면 SMURF는 테스트 포트폴리오를 설계하는 기준입니다.</li></ul><h3>왜 중요한가</h3><p>TDD는 개별 기능의 정확성을, SMURF는 테스트 전체의 비용과 신뢰도를 다룹니다. 둘을 함께 보면 QA가 '테스트 개수'가 아니라 '어떤 위험을 어떤 비용으로 잡을지'의 문제라는 점이 분명해집니다. 플래키 테스트와 느린 E2E에 지친 팀일수록 이 관점이 필요합니다.</p><h3>실무 적용</h3><ul><li>기획 단계의 수용 기준을 실패 테스트 한 줄로 바꿔 개발 착수 조건으로 삼기</li><li>AI에 코드를 맡길 때 테스트를 먼저 주고 통과를 완료 기준으로 쓰기</li><li>분기마다 테스트 묶음을 SMURF 다섯 축으로 점검해 느리고 불안정한 E2E 줄이기</li></ul><h3>Kenny의 관점</h3><p>프론트엔드에서는 UI가 자주 바뀌어 TDD가 어렵다고들 하지만, 상태 계산과 데이터 변환은 TDD에 가장 잘 맞는 영역입니다. 저는 화면은 소수의 고충실도 E2E로, 로직은 빠른 단위 테스트로 나눕니다. AX 프로젝트에서는 테스트가 곧 AI에게 주는 명세가 됩니다. 테스트를 먼저 쓰는 팀이 AI의 속도를 품질로 바꿀 수 있습니다.</p><h3>출처</h3><ul><li><a href=\"https://testing.googleblog.com/2026/03/the-way-of-tdd.html\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Google Testing Blog: The Way of TDD ↗</a></li><li><a href=\"https://testing.googleblog.com/2024/10/smurf-beyond-test-pyramid.html\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Google Testing Blog: SMURF: Beyond the Test Pyramid ↗</a></li></ul>",
+    "source": "Google Testing Blog",
+    "sourceUrl": "https://testing.googleblog.com/2026/03/the-way-of-tdd.html",
+    "tags": [
+      "TDD",
+      "Test Strategy",
+      "QA"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-02-be-brief-be-brilliant-be-gone",
+    "category": "pm",
+    "date": "2026-12-02",
+    "title": "임원 보고는 짧게, 넓게, 그리고 빠르게 끝내라",
+    "rawTitle": "Be brief. Be brilliant. Be gone.",
+    "summary": "전 인스타그램 제품 리더 Yue Zhao가 임원 커뮤니케이션 원칙 'Be brief, be brilliant, be gone'을 정리했습니다. First Round의 이사회 운영 가이드와 비교해 위로 보고하는 법을 짚어봅니다.",
+    "bodyHtml": "<p>Lenny's Newsletter에 인스타그램·메타·썸택에서 제품을 이끈 Yue Zhao의 임원 커뮤니케이션 가이드가 실렸습니다. 임원과의 대화는 대부분 짧고 즉흥적인데, 그 몇 분이 PM의 평판과 의사결정 속도를 좌우합니다. AI로 실행 속도가 빨라질수록 결정을 받아내는 능력이 병목이 되기 때문에 지금 다시 볼 만한 주제입니다.</p><blockquote>\"Cut all the context around how we got here or why it matters to you, and start with why it matters for them.\"<cite>Lenny's Newsletter</cite></blockquote><h3>무슨 일인가</h3><p>저자는 요청, 즉석 답변, 정기 업데이트의 세 상황에 이 원칙을 적용합니다. 예시는 결제 버그 때문에 엔지니어를 빌려야 하는 팀입니다. 경위부터 늘어놓던 메시지를 '분기 매출 1,000만 달러, 진척 80%, 3주간 한 명 필요'로 바꿨습니다. 'brilliant'는 여기에 다른 조직과 고객, 장기 영향까지 넓혀 임원이 저울질할 트레이드오프를 대신 정리해 주는 것을 뜻합니다.</p><h3>여러 시각</h3><p>같은 문제를 스타트업 이사회의 시각에서 본 글이 있습니다.</p><ul><li><b>First Round Review</b> — 좋은 이사회는 업데이트 낭독이 아니라 2~4개의 핵심 논의라고 봅니다. 사전 자료는 48시간 전에 보내고 나쁜 소식은 회의 전에 직접 알리라고 권합니다. 짧음은 준비된 사전 공유가 있을 때 가능하다는 보완적 관점입니다.</li></ul><h3>왜 중요한가</h3><p>두 글은 같은 결론에 닿습니다. 윗사람의 시간은 정보를 듣는 데가 아니라 판단하는 데 써야 한다는 것입니다. 맥락은 문서로 미리 넘기고 대면 시간은 결정에 집중해야 합니다. 이 구조를 갖춘 PM과 창업자는 같은 자원으로 더 많은 결정을 끌어냅니다.</p><h3>실무 적용</h3><ul><li>보고 첫 문장을 상대의 목표(매출·리스크·일정) 기준으로 다시 쓰기</li><li>안건마다 업데이트·논의·결정 중 무엇인지 표시하기</li><li>AI에 초안을 주고 임원 입장에서 세 문장으로 줄여 달라고 요청하기</li></ul><h3>Kenny의 관점</h3><p>에이전시와 PM을 오가며 느낀 점은, 개발 일정 보고가 길어질수록 결정은 늦어진다는 것입니다. 저는 프론트엔드 이슈도 '사용자 이탈률'이나 '출시일' 같은 상대의 언어로 번역해 첫 줄에 둡니다. AX 제안에서도 기술 설명보다 절감 시간과 리스크를 먼저 말할 때 승인이 빨랐습니다. 짧게 말하려면 그만큼 많이 정리해 둬야 합니다.</p><h3>출처</h3><ul><li><a href=\"https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Lenny's Newsletter: Be brief. Be brilliant. Be gone. ↗</a></li><li><a href=\"https://review.firstround.com/board-meetings-101-for-early-stage-founders/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">First Round Review: Board Meetings 101 (for Early Stage Founders) ↗</a></li></ul>",
+    "source": "Lenny's Newsletter",
+    "sourceUrl": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
+    "tags": [
+      "Executive Communication",
+      "Product Management",
+      "Stakeholders"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-01-css-timeline-scope-synced-carousels",
     "category": "design",
     "date": "2026-12-01",

@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-12-03-expanded-font-fallbacks-size-adjust",
+    "category": "design",
+    "date": "2026-12-03",
+    "title": "웹폰트가 안 뜰 때도 무너지지 않는 타이포 — size-adjust 활용법",
+    "rawTitle": "Expanded Font Fallbacks",
+    "summary": "CSS-Tricks는 웹폰트 로딩 실패 시 대체 폰트가 지나치게 커지는 문제를 size-adjust로 보정하는 방법을 소개합니다. web.dev의 CLS 관점과 함께 읽으면 폴백 설계가 왜 품질 문제인지 보입니다.",
+    "bodyHtml": "<p>큰 디스플레이용 가변 폰트로 제목을 꾸미면 화면은 멋지지만, 그 폰트가 로드되지 않는 순간 대체 폰트가 같은 font-size를 그대로 받아 제목이 비정상적으로 커집니다. CSS-Tricks의 Geoff Graham은 바로 이 상황을 다루며, 폴백 폰트에만 따로 크기를 줄 수 없는 CSS의 빈틈을 짚었습니다. 네트워크가 불안정한 모바일 환경이나 폰트 CDN 장애를 생각하면, 폴백은 예외가 아니라 반드시 설계해야 하는 상태입니다.</p><blockquote>\"There’s no way to set a fallback font-size for when a fallback font is used.\"<cite>CSS-Tricks</cite></blockquote><h3>무슨 일인가</h3><p>저자는 제목에 clamp()로 큰 유동 크기를 지정한 뒤, 웹폰트가 실패하면 system-ui가 그 크기를 그대로 써서 레이아웃이 깨지는 문제를 확인합니다. 실험 중인 if() 함수도 브라우저가 이미 아는 조건만 판단할 수 있어 \"폰트가 로드됐는지\"는 분기할 수 없습니다. 해법은 @font-face로 local() 폰트를 \"NewFont Fallback\" 같은 별도 이름으로 등록하고, size-adjust 디스크립터로 그 폴백만 축소하는 것입니다. 저자는 눈으로 맞춰 55%라는 값을 찾았고, font-family 스택에 웹폰트 → 보정된 폴백 → sans-serif 순으로 배치했습니다.</p><h3>여러 시각</h3><p>같은 디스크립터를 다른 목적과 다른 엄밀함으로 본 시각도 있습니다.</p><ul><li><b>web.dev (Adam Argyle)</b> — size-adjust를 레이아웃 시프트(CLS)를 줄이는 도구로 봅니다. Arial처럼 흔한 로컬 폰트를 브랜드 폰트 크기에 맞추고, ascent·descent·line-gap override까지 함께 조정해 폰트 교체 순간의 흔들림을 없애라고 권합니다. 지원 범위도 Chrome·Firefox 92, Safari 17로 넓습니다.</li><li><b>CSS-Tricks 댓글(Chris Morgan)</b> — local(\"system-ui\") 동작은 스펙에 없는 Chromium 특유의 현상일 수 있어 Firefox에선 작동하지 않는다고 지적합니다. 시스템 폰트 별칭이 아니라 구체적인 로컬 폰트를 지정해 맞추라는 조언입니다.</li></ul><h3>왜 중요한가</h3><p>CSS-Tricks 글이 \"실패 상태의 시각 품질\"을 다룬다면, web.dev는 \"로딩 중 전환의 안정성\"을 다룹니다. 두 관점을 합치면 폰트 폴백은 디자인 디테일이 아니라 Core Web Vitals와 접근성에 직결된 품질 항목이 됩니다. 특히 한글 웹폰트는 용량이 커서 swap 구간이 길기 때문에, 폴백 크기 차이가 사용자 체감에 그대로 드러납니다. 다만 크로스브라우저 차이가 있으니 브라우저별 확인은 필수입니다.</p><h3>실무 적용</h3><ul><li>디스플레이용 제목 폰트에는 Arial·Apple SD Gothic Neo 등 구체적인 로컬 폰트로 보정된 폴백 @font-face를 따로 정의하기</li><li>DevTools에서 폰트 요청을 차단한 상태의 화면을 QA 체크리스트에 추가해 폴백 레이아웃 검증하기</li><li>size-adjust와 ascent·descent override를 함께 조정하고 Lighthouse CLS 수치로 효과 확인하기</li></ul><h3>Kenny의 관점</h3><p>저는 프론트엔드 품질을 \"가장 나쁜 조건에서 어떻게 보이는가\"로 판단합니다. 폰트 폴백은 디자이너 시안에는 없고 개발자 화면에서도 거의 보이지 않아 누구의 책임도 아닌 영역이 되기 쉽습니다. 그래서 디자인 시스템 토큰에 폴백 폰트와 보정값까지 함께 정의해 두는 편이 안전합니다. 이런 보정값 계산과 브라우저별 스크린샷 비교는 AI 에이전트에게 맡기기 좋은 반복 작업이기도 합니다.</p><h3>출처</h3><ul><li><a href=\"https://css-tricks.com/expanded-font-fallbacks/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">CSS-Tricks: Expanded Font Fallbacks ↗</a></li><li><a href=\"https://web.dev/articles/css-size-adjust\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">web.dev: CSS size-adjust for @font-face ↗</a></li></ul>",
+    "source": "CSS-Tricks",
+    "sourceUrl": "https://css-tricks.com/expanded-font-fallbacks/",
+    "tags": [
+      "CSS",
+      "Web Fonts",
+      "Performance"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-03-upside-down-hiring",
+    "category": "pm",
+    "date": "2026-12-03",
+    "title": "자리보다 사람이 먼저 — a16z가 말하는 거꾸로 채용",
+    "rawTitle": "Upside Down Hiring",
+    "summary": "a16z는 직무기술서에서 출발하는 채용 대신, 탁월한 사람을 먼저 찾고 역할을 나중에 맞추는 방식을 제안합니다. PM 역할 변화를 다룬 Mind the Product 강연과 함께 보면 조직 설계의 방향이 보입니다.",
+    "bodyHtml": "<p>a16z의 Erik Torenberg와 Sarah Wang이 채용 순서를 뒤집자고 제안했습니다. 미션·성과·역량을 정리한 직무기술서를 먼저 쓰고 후보를 찾는 전통적인 방식은 한 명을 뽑는 데 3~9개월이 걸린다는 것입니다. AI 스타트업처럼 속도와 인재 밀도가 승부를 가르는 환경에서는 이 지연이 곧 경쟁력 손실입니다. 사업기획과 조직 설계를 함께 고민하는 리더라면 눈여겨볼 주장입니다.</p><blockquote>\"In other words, the jobs are more interchangeable than the people are.\"<cite>a16z</cite></blockquote><h3>무슨 일인가</h3><p>글의 핵심은 \"사람 > 프로세스\"입니다. 인재는 멱법칙처럼 분포하고 최고의 후보는 늘 제안을 받고 있으니, 회사가 그들에 맞춰 프로세스를 조정해야 한다는 논리입니다. Cursor가 채용의 기본 단위를 직무 명세가 아니라 사람으로 본다는 사례를 인용하며, 세 가지 원칙을 제시합니다. 탁월함이 만들어진 환경과 그 경험이 지금 회사의 시대에 맞는지 보기, \"함께 일한 사람 중 최고는 누구였나\"라는 백채널에서 출발하기, 그리고 후보의 커리어 목표에 맞춘 제안으로 확실히 설득하기입니다. 단, 저자들은 이 방식이 가치를 새로 만드는 역할과 인재를 끌어올 수 있는 회사에만 맞는다고 범위를 한정합니다.</p><h3>여러 시각</h3><p>역할이 고정되지 않는다는 점은 PM 직무의 역사에서도 확인됩니다.</p><ul><li><b>Mind the Product (Alicia Dixon)</b> — PM 역할은 약 10년마다 바뀌었지만 매번 핵심을 대체하기보다 층을 더해 왔다고 봅니다. 허락을 구하지 말고 48시간 안에 고객 세 명과 대화하라, 결과와 기준선을 먼저 적어 성공을 정의하라는 조언처럼, 직함보다 판단력이 역할을 규정한다는 시각입니다.</li></ul><h3>왜 중요한가</h3><p>a16z가 회사 쪽에서 \"자리보다 사람\"을 말한다면, Dixon은 개인 쪽에서 \"직무 정의보다 판단\"을 말합니다. 두 시각은 AI로 직무 경계가 빠르게 흐려지는 지금, 고정된 직무기술서의 수명이 짧아지고 있다는 같은 결론에 닿습니다. 다만 이 방식은 평가 기준이 모호해지고 네트워크 편향이 커질 위험이 있습니다. 백채널 중심 채용은 같은 출신끼리 모이는 구조를 강화할 수 있다는 점도 함께 고려해야 합니다.</p><h3>실무 적용</h3><ul><li>핵심 포지션은 직무기술서 대신 \"이 사람이 오면 풀릴 문제\" 목록으로 정의해 후보와 대화하기</li><li>채용 시 레퍼런스 체크를 사후 검증이 아닌 후보 발굴 단계의 백채널로 앞당기기</li><li>PM·기획 인터뷰에서 경력 연차보다 \"허락 없이 문제를 정의하고 검증한 경험\"을 질문하기</li></ul><h3>Kenny의 관점</h3><p>프론트엔드·기획·QA·PM을 넘나들며 일해 보면, 좋은 동료는 직무 경계에서 일이 멈추지 않게 만드는 사람입니다. AX 프로젝트는 특히 정해진 역할표가 금방 낡아서, 사람의 강점에 맞춰 역할을 다시 짜는 편이 결과가 좋았습니다. 다만 작은 팀일수록 \"누가 무엇을 책임지는가\"는 글로 남겨야 합니다. 사람 중심 채용과 명확한 책임 정의는 대립이 아니라 함께 가야 하는 짝입니다.</p><h3>출처</h3><ul><li><a href=\"https://a16z.com/upside-down-hiring/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">a16z: Upside Down Hiring ↗</a></li><li><a href=\"https://www.mindtheproduct.com/pm-has-never-held-still-alicia-dixon-at-mind-the-product-chicago-2026\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Mind the Product: PM Has Never Held Still: Alicia Dixon at Mind the Product Chicago 2026 ↗</a></li></ul>",
+    "source": "a16z",
+    "sourceUrl": "https://a16z.com/upside-down-hiring/",
+    "tags": [
+      "Hiring",
+      "Leadership",
+      "Product Management"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-02-the-way-of-tdd-smurf",
     "category": "plan",
     "date": "2026-12-02",

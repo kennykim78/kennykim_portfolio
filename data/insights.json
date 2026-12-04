@@ -1,5 +1,39 @@
 [
   {
+    "id": "2026-12-04-ai-agent-shared-credentials-revocation",
+    "category": "ai",
+    "date": "2026-12-04",
+    "title": "권한은 통제한다는데 자격증명은 공유 중 — AI 에이전트 보안의 빈틈",
+    "rawTitle": "17 of 40 teams that say they enforce AI agent permissions still share the credentials behind them",
+    "summary": "VentureBeat 조사에서 에이전트 권한을 통제한다는 기업 40곳 중 17곳이 여전히 자격증명을 공유하고 있었습니다. 인증·인가·격리를 함께 봐야 에이전트 보안의 실체가 보입니다.",
+    "bodyHtml": "<p>AI 에이전트를 업무에 붙이는 속도는 빨라졌지만, 그 에이전트가 어떤 열쇠로 어떤 문을 여는지는 여전히 흐릿합니다. VentureBeat의 Louis Columbus는 9월 실시한 102개 기업 설문을 바탕으로, '권한을 통제한다'는 선언과 실제 자격증명 관리 사이의 간극을 수치로 드러냈습니다. 에이전트가 사내 시스템과 고객 데이터에 직접 닿기 시작한 지금, 이 간극은 곧 사고 반경의 크기입니다.</p><blockquote>\"Adoption alone will not help if the credentials those tools govern are still shared.\"<cite>VentureBeat</cite></blockquote><h3>무슨 일인가</h3><p>설문에 응한 102곳 중 40곳은 에이전트별 범위 지정 ID와 런타임 권한 검사를 운영한다고 답했지만, 그중 17곳은 일부 또는 대부분의 에이전트가 여전히 자격증명을 나눠 쓰고 있었습니다. 전체로 보면 에이전트마다 고유 ID를 준 곳은 35곳에 그쳤고, 몇 분 안에 에이전트 접근을 회수할 수 있다는 곳은 14곳뿐이었습니다. 하루 이상 걸린다는 곳이 17곳, 회수 가능 여부조차 모른다는 곳도 적지 않았습니다. 기사는 공개 에이전트에 프롬프트 한 번으로 임시 클라우드 자격증명이 노출된 사례 등을 들어, 정적 키와 공유 계정이 실제 공격 경로가 되고 있음을 보여줍니다.</p><h3>여러 시각</h3><p>같은 매체의 다른 보도들은 문제의 층위를 한 단계씩 더 내려갑니다.</p><ul><li><b>VentureBeat (8월, 격리 관점)</b> — 런타임 권한 검사를 하는 기업은 65%지만 고위험 에이전트를 격리하는 곳은 18%, 둘 다 하는 곳은 8%에 불과했습니다. 범위를 좁힌 자격증명도 오용되면 피해를 막지 못하며, 폭발 반경을 줄이는 건 샌드박스라는 주장입니다.</li><li><b>VentureBeat (RSAC 2026, 인가 관점)</b> — 에이전트는 인증을 통과한 뒤 허용되지 않은 데이터에 접근합니다. 실패 지점은 신원이 아니라 인가이며, 기본 로깅으로는 에이전트 활동과 사람 활동을 구분하기 어렵다고 지적합니다.</li></ul><h3>왜 중요한가</h3><p>세 기사를 겹쳐 보면 에이전트 보안은 '신원 부여 → 권한 범위 → 실행 격리 → 신속한 회수'의 사슬이고, 대부분의 조직은 앞 고리만 갖춘 채 안심하고 있습니다. 도구를 도입했다는 사실이 통제의 증거가 되지 못한다는 점이 핵심입니다. 특히 회수 시간이 길다는 건, 사고가 났을 때 에이전트가 몇 시간에서 며칠 동안 계속 움직일 수 있다는 뜻입니다. AX를 추진하는 조직이라면 기능 데모보다 이 사슬의 약한 고리를 먼저 점검해야 합니다.</p><h3>실무 적용</h3><ul><li>에이전트마다 별도 서비스 계정과 짧은 수명의 토큰을 발급하고, 사람 계정·공용 API 키 재사용을 금지하기</li><li>\"이 에이전트를 지금 5분 안에 끊을 수 있는가\"를 정기 점검 시나리오로 만들어 실제로 회수 리허설하기</li><li>에이전트 호출 로그에 에이전트 ID와 작업 ID를 남겨 사람 활동과 구분되는 감사 추적 확보하기</li></ul><h3>Kenny의 관점</h3><p>프론트엔드에서 AI 에이전트를 붙일 때 가장 흔한 실수는 \"일단 내 키로 돌려보자\"입니다. 프로토타입의 편의가 그대로 운영으로 넘어가면 그게 바로 공유 자격증명이 됩니다. 저는 AX 프로젝트의 첫 설계 문서에 에이전트 권한표와 회수 절차를 기능 명세와 같은 무게로 넣습니다. 에이전트를 팀원처럼 쓰려면, 입사부터 퇴사까지의 계정 관리도 팀원처럼 해야 합니다.</p><h3>출처</h3><ul><li><a href=\"https://venturebeat.com/security/17-of-40-teams-that-say-they-enforce-ai-agent-permissions-still-share-the-credentials-behind-them\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">VentureBeat: 17 of 40 teams that say they enforce AI agent permissions still share the credentials behind them ↗</a></li><li><a href=\"https://venturebeat.com/security/four-of-five-enterprises-that-secured-ai-agent-identities-still-cant-contain-one-that-goes-rogue\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">VentureBeat: Four of five enterprises that secured AI agent identities still can't contain one that goes rogue ↗</a></li><li><a href=\"https://venturebeat.com/security/enterprises-verify-agents-identity-cannot-control-authorization-cisco-rsac-2026\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">VentureBeat: Agent authorization is broken — and authentication passing makes it worse ↗</a></li></ul>",
+    "source": "VentureBeat",
+    "sourceUrl": "https://venturebeat.com/security/17-of-40-teams-that-say-they-enforce-ai-agent-permissions-still-share-the-credentials-behind-them",
+    "tags": [
+      "AI Agents",
+      "Security",
+      "Identity"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-04-quality-in-production-observability",
+    "category": "plan",
+    "date": "2026-12-04",
+    "title": "QA의 잊힌 절반 — 배포 이후의 품질을 설계하라",
+    "rawTitle": "The forgotten part of quality: paying attention to production",
+    "summary": "Ministry of Testing은 품질을 '테스트로 집어넣는 것'이 아니라 '운영에서 보이게 만드는 것'으로 재정의합니다. 관측 기반 테스트 논의와 함께 읽으면 기획 단계부터 운영 품질을 설계해야 하는 이유가 분명해집니다.",
+    "bodyHtml": "<p>QA는 흔히 배포 전까지의 일로 여겨집니다. 테스트를 통과하면 품질이 확보됐다고 보고, 운영에서 생기는 문제는 운영팀의 몫으로 넘깁니다. Ministry of Testing에 실린 Stuart Thomas의 글은 바로 이 경계를 문제 삼습니다. AI 기능과 마이크로서비스처럼 결과가 매번 달라지는 시스템이 늘어날수록, 배포 이후를 보지 않는 품질 전략은 절반짜리가 됩니다.</p><blockquote>\"How will we know this feature is actually working when it is in production?\"<cite>Ministry of Testing</cite></blockquote><h3>무슨 일인가</h3><p>저자는 품질 엔지니어링을 '품질을 테스트로 집어넣는 일'보다 '품질이 보이는 시스템을 만드는 일'로 정의합니다. 좋은 모니터링 위에 좋은 알림이 있어야 실제 장애에 빠르게 대응할 수 있고, 관측성이 갖춰지면 대부분의 사용자가 눈치채기 전에 문제를 해결할 수 있다는 것입니다. 그래서 품질 엔지니어는 회의 이름이 무엇이든 초기 기획 단계에서 운영 요구사항을 꺼내야 한다고 말합니다. 마지막으로 팀이 운영 중 '아차 사고'를 비난 걱정 없이 공유할 수 있는지를 문화의 문제로 짚습니다.</p><h3>여러 시각</h3><p>같은 커뮤니티의 컨퍼런스 세션은 이 주장을 테스트 기법 쪽으로 한 걸음 더 끌고 갑니다.</p><ul><li><b>MoTaCon 2026 (David Burns, BrowserStack)</b> — 복잡한 AI·마이크로서비스 시스템에서는 기대 결과가 고정값이 아니므로, 운영 텔레메트리를 테스트 오라클로 쓰자는 '관측 기반 테스트'를 제안합니다. OpenTelemetry 트레이스와 실제 사용자 여정으로 스크립트 테스트가 놓치는 백그라운드 서비스 오류를 잡는 방식입니다.</li></ul><h3>왜 중요한가</h3><p>Thomas가 '무엇을 봐야 하는가'를 기획과 문화의 언어로 말한다면, Burns는 '본 것을 어떻게 테스트로 바꾸는가'를 기술의 언어로 말합니다. 둘을 합치면 QA의 범위는 테스트 케이스 작성에서 계측 설계와 운영 신호 해석까지 넓어집니다. 이는 기획자에게도 숙제를 줍니다. 요구사항에 '성공을 어떻게 측정하는가'가 빠져 있으면, 개발도 QA도 운영에서 그 기능이 제대로 작동하는지 알 방법이 없습니다.</p><h3>실무 적용</h3><ul><li>기능 명세(PRD) 템플릿에 \"운영에서 정상 작동을 어떻게 확인하는가\" 항목과 핵심 지표·로그 이벤트를 필수로 추가하기</li><li>프론트엔드 주요 사용자 여정에 이벤트·에러 계측을 넣고, 배포 후 24시간 대시보드 확인을 QA 완료 조건에 포함하기</li><li>운영 중 아차 사고를 비난 없이 기록하는 회고 채널을 만들고, 반복 패턴을 회귀 테스트로 환원하기</li></ul><h3>Kenny의 관점</h3><p>저는 QA를 '배포 게이트'가 아니라 '피드백 루프'로 봅니다. 특히 AI 기능은 같은 입력에도 결과가 달라서, 배포 전 테스트만으로는 품질을 단언하기 어렵습니다. 그래서 기획 단계에서 성공 지표와 계측 지점을 먼저 정하고, 운영 데이터가 다시 테스트 시나리오로 돌아오게 설계합니다. 기획·QA·프론트엔드가 같은 대시보드를 보는 순간, 품질은 한 팀의 책임이 아니라 제품의 속성이 됩니다.</p><h3>출처</h3><ul><li><a href=\"https://www.ministryoftesting.com/articles/the-forgotten-part-of-quality-paying-attention-to-production\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Ministry of Testing: The forgotten part of quality: paying attention to production ↗</a></li><li><a href=\"https://www.ministryoftesting.com/moments/stop-guessing-start-seeing-the-rise-of-observability-driven-testing\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Ministry of Testing: Stop guessing, start seeing: the rise of Observability-Driven Testing ↗</a></li></ul>",
+    "source": "Ministry of Testing",
+    "sourceUrl": "https://www.ministryoftesting.com/articles/the-forgotten-part-of-quality-paying-attention-to-production",
+    "tags": [
+      "Quality Engineering",
+      "Observability",
+      "Testing"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-03-expanded-font-fallbacks-size-adjust",
     "category": "design",
     "date": "2026-12-03",

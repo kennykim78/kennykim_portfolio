@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-12-06-survey-vs-behavior-hidden-pain",
+    "category": "plan",
+    "date": "2026-12-06",
+    "title": "고객이 말하는 이유는 증상일 뿐: 설문과 행동이 어긋날 때",
+    "rawTitle": "What to do when surveys and customer behaviour tell different stories",
+    "summary": "설문은 \"무엇이\" 일어나는지 보여주지만 \"왜\"는 설명하지 못한다. 말해지지 않는 불편을 찾는 다섯 가지 리서치 렌즈와, 피드백 루프를 닫는 실무 방법을 함께 짚는다.",
+    "bodyHtml": "<p>제품 기획에서 가장 흔한 실수는 고객의 불만을 그대로 백로그 티켓으로 옮기는 것이다. Mind the Product에 실린 Soyoon Park의 글은 고객이 말하는 이유가 대개 증상에 불과하고, 진짜 문제는 고객이 끝내 입 밖에 내지 않는 곳에 있다고 주장한다. 설문·NPS·행동 데이터를 AI로 자동 분류하는 일이 쉬워진 지금, 오히려 \"숫자가 설명하지 못하는 것\"을 찾는 기획 역량이 더 중요해졌다는 점에서 주목할 만하다.</p><blockquote>\"Those numbers showed what was happening, but could not adequately explain why women were losing interest in the brand.\"<cite>Mind the Product</cite></blockquote><h3>무슨 일인가</h3><p>글은 두 사례로 시작한다. P&amp;G의 SK-II MEN 한국 출시 전 설문에서 남성들은 백화점에서 스킨케어를 사는 데 거부감이 없다고 답했지만, 실제로 재현한 매장 카운터에서 피부 고민을 묻자 귀가 붉어졌다. 팀은 제품이 아니라 첫 응대 방식(먼저 리플릿을 읽게 하는 것)을 바꿨다. 더 큰 사례인 미샤 리브랜딩에서는 \"싸 보인다\"는 1차 답변 뒤에 \"이 브랜드를 쓰는 모습을 남에게 보이기 싫다\"는 감정이 숨어 있었다. 립스틱을 샤넬 케이스에 옮겨 담거나 스킨케어를 몸에만 쓰는 행동이 그 단서였고, 가격 대비 성능은 유지하되 시각·감성 신호를 바꾼 결과 2011년 단일 브랜드 화장품숍 매출 1위를 되찾았다.</p><h3>여러 시각</h3><p>같은 \"고객의 목소리\" 주제를 리서치 설계와 운영 체계라는 두 각도에서 비교해 볼 수 있다.</p><ul><li><b>Mind the Product (Soyoon Park)</b> — 불편이 말해지지 않는 네 가지 침묵(우회책으로 덮인 불편, 너무 익숙한 불편, 말하기 부끄러운 불편, 아무도 챙기지 않는 사람의 불편)을 정의하고, 질문·관찰·여정·은유·디지털 흔적 다섯 렌즈의 결과가 서로 어긋나는 지점을 읽으라고 권한다.</li><li><b>Mind the Product (Cole Callahan 인터뷰)</b> — Progress ShareFile의 Callahan은 NPS 응답을 제품 조직 구조에 맞춰 분류하는 AI 에이전트를 만들어 분기 단위가 아닌 상시 검토로 바꿨다. 다만 그는 고객 의견을 듣고 무엇을 했는지 알려주지 않으면 \"귀마개를 낀 채 마이크를 건네는 것\"이라며 루프를 닫는 것을 핵심으로 꼽는다.</li></ul><h3>왜 중요한가</h3><p>두 글을 겹쳐 보면 역할 분담이 선명해진다. AI와 분석 도구는 이미 말해진 피드백을 빠르고 촘촘하게 분류하는 데 강하지만, 말해지지 않은 불편은 텍스트에 존재하지 않으므로 아무리 잘 분류해도 드러나지 않는다. 결국 정량 데이터로 이상 신호를 잡고, 관찰·재구성 인터뷰로 그 이유를 캐는 이중 구조가 필요하다. 불만이 사라졌다고 문제가 해결된 것이 아니라, 고객이 우회로를 찾았을 뿐일 수 있다는 경고는 QA의 \"버그 리포트가 없다 ≠ 버그가 없다\"와 정확히 같은 논리다.</p><h3>실무 적용</h3><ul><li>인터뷰 질문을 \"왜 불편하세요?\" 대신 \"마지막으로 이 제품을 고르고, 쓰고, 남에게 보여준 순간을 순서대로 재구성해 주세요\"로 바꿔 우회책과 숨김 행동을 찾는다.</li><li>설문 응답과 실제 행동 로그(이탈 지점, 반복 시도, 기능 미사용)가 어긋나는 구간을 별도 리서치 백로그로 관리한다.</li><li>AI로 NPS·VOC를 상시 분류하되, 반영 결과를 고객에게 다시 알리는 \"루프 닫기\" 메시지를 릴리스 노트와 인앱 안내에 정례화한다.</li></ul><h3>Kenny의 관점</h3><p>프론트엔드와 QA를 함께 해 보면, 사용자가 가장 많이 불편해하는 화면은 오히려 문의가 적은 경우가 많다. 사용자가 새로고침이나 다른 경로 같은 우회로를 이미 몸에 익혔기 때문이다. 그래서 세션 리플레이나 이벤트 로그에서 \"같은 동작을 세 번 반복한 흔적\"을 찾는 것이 설문보다 정직한 신호라고 본다. AX 관점에서는 AI를 피드백 요약기로만 쓰지 말고, 말과 행동이 어긋나는 구간을 찾아 사람이 들여다볼 후보를 추리는 탐지기로 쓰는 편이 훨씬 가치 있다.</p><h3>출처</h3><ul><li><a href=\"https://www.mindtheproduct.com/treat-the-reason-users-give-you-as-a-symptom\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Mind the Product: What to do when surveys and customer behaviour tell different stories ↗</a></li><li><a href=\"https://www.mindtheproduct.com/give-customers-the-microphone-then-listen\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Mind the Product: Give customers the microphone, then listen: Cole Callahan on behavioural intelligence ↗</a></li></ul>",
+    "source": "Mind the Product",
+    "sourceUrl": "https://www.mindtheproduct.com/treat-the-reason-users-give-you-as-a-symptom",
+    "tags": [
+      "Product Discovery",
+      "User Research",
+      "Voice of Customer"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-06-marketplace-failure-patterns",
+    "category": "pm",
+    "date": "2026-12-06",
+    "title": "마켓플레이스는 왜 안정되기 전에 무너지는가: 6가지 실패 패턴",
+    "rawTitle": "Anatomy of marketplace failure: why platforms collapse before they stabilize",
+    "summary": "보조금으로 부풀린 거래량은 유동성이 아니다. 가짜 유동성·공급 불균형·조기 확장 등 6가지 붕괴 패턴과 경고 신호, 그리고 모델별로 달라지는 성공 경로를 비교한다.",
+    "bodyHtml": "<p>플랫폼 사업은 성장 그래프가 우상향하는 동안에도 구조적으로는 무너지고 있을 수 있다. Mind the Product에 실린 Mohammad Safari의 글은 마켓플레이스가 몇 년씩 성장하고도 안정 단계에 이르지 못하는 이유를 여섯 가지 실패 패턴으로 정리했다. 금리와 자본 비용이 성장 전략을 다시 심판하는 시기에, 사업기획과 PM이 \"지표가 좋은데 왜 불안한가\"를 설명할 언어를 준다는 점에서 읽어 볼 가치가 있다.</p><blockquote>\"A spike in orders can make a marketplace look liquid.\"<cite>Mind the Product</cite></blockquote><h3>무슨 일인가</h3><p>글이 꼽는 패턴은 가짜 유동성, 공급·수요 불균형, 조기 확장, 기능 비대화와 범용화 함정, 소프트웨어로 위장한 운영, 성공의 함정이다. 가짜 유동성의 예로는 할인에 충성하던 고객 기반 위에서 자본 비용 상승을 버티지 못한 퀵커머스(Getir는 2024년 4월 유럽 잔여 시장과 미국 철수를 발표)를 들고, 할인 폭을 무작위로 달리해 재구매와 공헌이익을 비교하는 실험을 처방한다. 조기 확장 사례인 Homejoy는 청소 인력이 취소했을 때 대체 인력을 찾는 비율이 15~20% 수준이었다는 전 직원 증언과 함께 2015년 폐업했다. 결론은 성장 그 자체가 아니라 인센티브를 줄인 뒤에도 유동성이 유지되는가가 성공의 기준이라는 것이다.</p><h3>여러 시각</h3><p>실패 패턴 분석을, 마켓플레이스 유형별 성공 경로를 분류한 a16z의 프레임과 나란히 놓으면 처방이 더 구체적이 된다.</p><ul><li><b>Mind the Product (Mohammad Safari)</b> — 실패는 대개 여러 압력이 동시에 작용한 결과이며, 공급자당 요청 수·매칭률·응답 시간, 거래당 수작업 개입 횟수 같은 운영 지표로 조기에 감지할 수 있다고 본다.</li><li><b>a16z (D'Arcy Coolican)</b> — 거래 빈도와 거래 금액으로 마켓플레이스를 네 유형으로 나누고, 저가 모델은 효율과 리텐션이, 저빈도 모델은 매칭 이상의 방어 가치와 재획득 루프가 핵심이라고 분석한다. \"하나의 정답 모델은 없다\"는 결론은 실패 패턴도 유형마다 다르게 나타난다는 뜻으로 읽힌다.</li></ul><h3>왜 중요한가</h3><p>두 시각을 합치면, 같은 GMV 성장이라도 어떤 유형의 마켓플레이스인지에 따라 위험 신호가 달라진다. 저빈도·고가 모델에서 매칭 후 직거래로 빠지는 범용화 함정은 치명적이고, 고빈도·저가 모델에서는 할인으로 만든 가짜 유동성이 더 위험하다. 사업기획 문서에서 \"성장률\"만 보고하는 대신, 인센티브를 제거한 상태의 유동성과 거래당 운영 비용을 함께 보고해야 하는 이유다. 특히 운영을 사람이 메우는 구조는 규모가 커질수록 비용이 선형으로 늘어 소프트웨어 사업의 레버리지를 잃는다.</p><h3>실무 적용</h3><ul><li>대시보드에 GMV 외에 \"프로모션 미적용 주문 비중\"과 \"요청 대비 매칭률·응답 시간\"을 1급 지표로 올린다.</li><li>신규 지역·카테고리 확장 전, 한 시장에서 명확한 성공 기준(밀도·재구매율)을 정해 검증하는 게이트를 로드맵에 넣는다.</li><li>운영팀의 수작업 개입 로그를 기능 기획의 입력으로 삼아, 반복되는 수작업부터 제품 기능이나 AI 자동화로 대체한다.</li></ul><h3>Kenny의 관점</h3><p>\"소프트웨어로 위장한 운영\"은 AX 프로젝트에서 자주 보는 함정이다. 겉은 자동화된 플랫폼인데, 뒤에서는 운영자가 엑셀과 메신저로 매칭을 메우고 있는 경우가 많다. 이때 프론트엔드에 새 기능을 더하기보다, 관리자 화면에서 수작업 개입이 어디서 몇 번 일어나는지 측정하는 내부 도구를 먼저 만드는 편이 사업적으로 훨씬 큰 효과를 낸다. AI 에이전트를 붙일 때도 지표는 \"자동화율\"이 아니라 거래당 운영 비용이 실제로 줄었는가여야 한다고 본다.</p><h3>출처</h3><ul><li><a href=\"https://www.mindtheproduct.com/anatomy-of-marketplace-failure-why-platforms-collapse-before-they-stabilize\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Mind the Product: Anatomy of marketplace failure: why platforms collapse before they stabilize ↗</a></li><li><a href=\"https://a16z.com/2020/02/20/marketplace-engagement/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">a16z: Four Paths to Marketplace Success ↗</a></li></ul>",
+    "source": "Mind the Product",
+    "sourceUrl": "https://www.mindtheproduct.com/anatomy-of-marketplace-failure-why-platforms-collapse-before-they-stabilize",
+    "tags": [
+      "Marketplace",
+      "Business Strategy",
+      "Liquidity"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-05-css-text-overflow-strings-corner-shape",
     "category": "design",
     "date": "2026-12-05",

@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-12-07-css-vs-javascript-animation-native-first",
+    "category": "design",
+    "date": "2026-12-07",
+    "title": "애니메이션은 CSS 먼저 — JS 라이브러리를 꺼내기 전에",
+    "rawTitle": "CSS vs. JavaScript",
+    "summary": "메인 스레드가 막히면 JS 애니메이션은 멈추고 CSS는 계속 움직입니다. 스크롤 기반 애니메이션까지 Baseline이 된 지금, 라이브러리를 고르는 기준을 다시 정리합니다.",
+    "bodyHtml": "<p>인터랙션을 붙일 때 많은 팀이 습관처럼 애니메이션 라이브러리부터 설치합니다. Josh W. Comeau는 CSS와 JavaScript 애니메이션의 성능 차이를 시뮬레이션으로 보여 주며 그 습관에 질문을 던졌습니다. 마침 10월에 Firefox 159가 스크롤 기반 애니메이션을 기본 활성화하면서 이 기능이 Baseline에 들어왔습니다. \"CSS로는 안 되니까\"라는 이유가 하나 더 사라진 지금, 라이브러리를 쓰는 기준을 다시 세울 때입니다.</p><blockquote>\"My honest opinion is that the tools in this second category aren't worth using.\"<cite>Josh W. Comeau</cite></blockquote><h3>무슨 일인가</h3><p>글의 핵심은 실행 위치입니다. requestAnimationFrame 루프로 짠 JS 애니메이션은 메인 스레드에서 돌기 때문에, 무거운 스크립트가 스레드를 붙잡으면 그대로 멈춥니다. 반면 transform·opacity·filter처럼 합성(compositor) 단계에서 처리되는 속성을 CSS transition·keyframes로 움직이면 메인 스레드가 막혀도 계속 매끄럽게 돕니다. margin-left 같은 속성을 움직이면 매 프레임 레이아웃을 다시 계산하므로 CSS라도 비용이 큽니다. 그는 라이브러리를 CSS로 불가능한 일을 가능하게 하는 부류와, CSS를 감싸기만 하는 부류로 나누고 후자는 쓸 가치가 없다고 봅니다. 참고로 Motion은 Web Animations API 위에서 동작해 매끄러움을 유지하며, 번들 크기는 gzip 기준 약 48kB입니다.</p><h3>여러 시각</h3><p>다른 두 글은 \"CSS 먼저\"가 이제 선언이 아니라 현실적인 선택지라는 점을 보여 줍니다.</p><ul><li><b>web.dev</b> — 10월 웹 플랫폼 정리에서 Chrome·Safari에 이어 Firefox 159가 지원하면서 스크롤 기반 애니메이션이 Baseline Newly available이 됐다고 전합니다. 스크롤 진행에 묶인 효과를 위해 JS 스크롤 리스너나 라이브러리를 둘 이유가 크게 줄었습니다.</li><li><b>Josh W. Comeau</b> — 자신의 블로그 헤더 기법을 공개하며 sticky 요소가 컨테이너 끝에서 풀리는 성질만으로 스크롤에 따라 헤더 배경이 바뀌는 효과를 JS 없이 구현했다고 설명합니다. 다만 공간이 부족한 홈 화면에서는 JS 폴백을 택했다며, CSS 우선이 곧 CSS만 쓰기는 아니라는 균형을 보여 줍니다.</li></ul><h3>왜 중요한가</h3><p>애니메이션 성능 문제는 대개 개발 장비가 아니라 저사양 모바일과 무거운 페이지에서 드러납니다. 메인 스레드를 쓰지 않는 애니메이션은 데이터 로딩·하이드레이션 중에도 끊기지 않아 체감 품질을 지켜 줍니다. 또한 라이브러리 하나를 덜 쓰면 번들뿐 아니라 업데이트·보안·호환성 관리 비용도 줄어듭니다. 결국 판단 기준은 \"익숙한 도구인가\"가 아니라 \"플랫폼이 이미 해 주는가\"가 되어야 합니다.</p><h3>실무 적용</h3><ul><li>프로젝트의 애니메이션을 전수 조사해 transform·opacity 외 속성(top, margin, width 등)을 움직이는 곳부터 합성 친화 속성으로 바꿉니다.</li><li>스크롤 진행 표시·패럴랙스·등장 효과는 animation-timeline으로 옮기고, 미지원 환경은 @supports로 정적 상태를 보여 주는 점진적 향상으로 처리합니다.</li><li>라이브러리 도입 시 \"CSS로 불가능한 기능(레이아웃 전환, 스프링 물리, 제스처 등)을 쓰는가\"를 체크리스트로 두고, 단순 페이드·슬라이드용이라면 도입하지 않습니다.</li></ul><h3>Kenny의 관점</h3><p>AI 코딩 도구에 \"애니메이션 넣어 줘\"라고 하면 대부분 라이브러리 import부터 시작합니다. 학습 데이터가 과거 관행을 반영하기 때문인데, 2026년 말 기준 플랫폼은 그보다 훨씬 앞서 있습니다. 그래서 AX 환경일수록 프롬프트나 코딩 규칙에 \"CSS 우선, 합성 속성만, prefers-reduced-motion 존중\" 같은 원칙을 명시해 두는 것이 중요하다고 봅니다. 도구가 빨라질수록 무엇을 쓰지 않을지 정하는 판단이 프론트엔드 개발자의 몫으로 남습니다.</p><h3>출처</h3><ul><li><a href=\"https://www.joshwcomeau.com/animation/css-vs-javascript/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Josh W. Comeau: CSS vs. JavaScript ↗</a></li><li><a href=\"https://web.dev/blog/web-platform-10-2026\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">web.dev: New to the web platform in October ↗</a></li><li><a href=\"https://www.joshwcomeau.com/css/header-blockers/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Josh W. Comeau: Sneaky Header Blocker Trick ↗</a></li></ul>",
+    "source": "Josh W. Comeau",
+    "sourceUrl": "https://www.joshwcomeau.com/animation/css-vs-javascript/",
+    "tags": [
+      "CSS",
+      "Animation",
+      "Performance"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-07-pm-has-never-held-still-outcomes-over-process",
+    "category": "pm",
+    "date": "2026-12-07",
+    "title": "PM은 늘 변해 왔다 — AI 시대에도 남는 세 가지 원칙",
+    "rawTitle": "PM Has Never Held Still: Alicia Dixon at Mind the Product Chicago 2026",
+    "summary": "\"AI는 어디 있냐\"는 경영진의 질문 앞에서 PM이 붙들어야 할 것은 프로세스가 아니라 판단입니다. 문제 정의·비즈니스 결과·사람에 대한 영향이라는 세 원칙을 리스크 관점과 함께 읽습니다.",
+    "bodyHtml": "<p>AI 도입 압박이 커지면서 많은 PM이 \"내 역할은 무엇으로 증명되는가\"라는 질문을 받고 있습니다. Marriott의 제품 디렉터 Alicia Dixon은 Mind the Product Chicago 2026에서 PM이라는 직무가 한 번도 고정된 적이 없다는 역사에서 답을 찾았습니다. 1931년 P&G의 브랜드 매니저 메모에서 시작해 1950년대 HP의 기술 제품 관리, 1990년대 후반 린·애자일·디자인 씽킹까지, 변화는 늘 이전 방식을 지우지 않고 그 위에 쌓였다는 것입니다. AI도 그 연장선이라면, 지금 필요한 것은 새 프로세스보다 흔들리지 않는 판단 기준입니다.</p><blockquote>\"You don't need permission to exercise good product management; you just need good judgment.\"<cite>Mind the Product</cite></blockquote><h3>무슨 일인가</h3><p>Dixon은 경영진이 \"AI는 어디 있냐\"고 물을 때 기댈 세 가지 원칙을 제시합니다. 첫째, 허락을 기다리지 말고 올바른 문제를 풀라며 48시간 안에 고객 세 명과 대화하고 \"가장 큰 불확실성을 가장 빨리 줄이는 방법은 무엇인가\"를 물으라고 권합니다. 둘째, 만들기 전에 결과 지표 하나와 기준선 하나를 적고 \"Y를 하면 Z라는 결과가 나올 것\"이라는 가설로 비즈니스에 묶으라고 말합니다. 셋째, 사람을 위해 만들라며 98% 성공률의 디지털 키도 사용자 100만 명이면 약 2만 명이 문 앞에서 막힌다는 Hilton 사례를 듭니다. 리더는 PM을 프로세스가 아니라 달성한 결과와 제거한 리스크로 평가한다는 것이 결론입니다.</p><h3>여러 시각</h3><p>다른 두 글은 \"결과와 리스크로 평가받는다\"는 메시지를 사업 현장의 언어로 보강합니다.</p><ul><li><b>Mind the Product (Oleksandra Pariy)</b> — 게임 아이템을 즉시 매입하는 마켓플레이스의 CPO로서, 재고 리스크를 떠안는 순간 가격 책정이 곧 제품이 된다고 말합니다. 플랫폼 정책 변경 하루 만에 일부 희귀 아이템 가격이 최대 70% 떨어진 경험을 들며 마진보다 회전 속도를 지표로 삼고 \"나쁜 날을 전제로 설계하라\"고 강조합니다.</li><li><b>First Round Review</b> — AI 시대 20대 창업자들을 취재하며 기회의 창이 닫히기 전에 움직여야 한다는 긴박감을 전합니다. \"시장은 당신이 얼마나 열심히 했는지 신경 쓰지 않는다\"는 말이 Dixon의 결과 중심 메시지와 정확히 겹칩니다.</li></ul><h3>왜 중요한가</h3><p>AI로 산출물 생산 비용이 급격히 낮아지면서 문서·티켓·프로토타입의 양은 더 이상 PM의 가치를 증명하지 못합니다. 대신 어떤 불확실성을 먼저 지웠는지, 어떤 지표를 얼마나 움직였는지, 실패 시 누가 어떤 피해를 입는지를 설명할 수 있는 사람이 남습니다. 세 글은 각각 고객 문제, 사업 리스크, 시장 속도라는 다른 렌즈로 같은 결론에 닿습니다. 좋은 PM 작업은 눈에 잘 띄지 않으므로, 그 판단 근거를 기록하고 공유하는 일 자체가 역량이 됩니다.</p><h3>실무 적용</h3><ul><li>모든 이니셔티브 문서 첫 줄에 \"가장 큰 불확실성 1개·결과 지표 1개(기준선 포함)·사람에게 미치는 영향 1개\"를 적는 템플릿을 도입합니다.</li><li>AI 기능 기획 시 성공률만 보지 말고 실패율 × 사용자 수로 \"막히는 사람의 절대 수\"를 계산해 QA·폴백·고객지원 계획에 반영합니다.</li><li>사업 계획에서 성장 지표(GMV·가입자 수)와 함께 정책 변경·시장 급변 같은 \"나쁜 날\" 시나리오와 대응 레버를 미리 정의합니다.</li></ul><h3>Kenny의 관점</h3><p>기획·PM·프론트엔드를 오가며 일하다 보면, 프로젝트를 살리는 건 화려한 로드맵보다 \"이 기능이 실패하면 누가 어디서 막히는가\"를 먼저 묻는 습관이었습니다. 98%의 함정은 AI 기능에서 특히 크게 나타나는데, 모델 정확도가 높아 보여도 남은 몇 퍼센트가 실제 사용자 수천 명의 불편이 되기 때문입니다. 그래서 AX 프로젝트에서도 PoC 데모보다 기준선·실패 시나리오·폴백 UX를 먼저 합의하는 것을 원칙으로 삼고 있습니다. AI가 실행을 대신할수록 PM의 판단과 그 근거를 남기는 기록이 더 중요해진다고 봅니다.</p><h3>출처</h3><ul><li><a href=\"https://www.mindtheproduct.com/pm-has-never-held-still-alicia-dixon-at-mind-the-product-chicago-2026\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Mind the Product: PM Has Never Held Still: Alicia Dixon at Mind the Product Chicago 2026 ↗</a></li><li><a href=\"https://www.mindtheproduct.com/what-an-instant-buyout-marketplace-taught-me-about-risk\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Mind the Product: What an instant-buyout marketplace taught me about risk ↗</a></li><li><a href=\"https://review.firstround.com/young-ai-founders/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">First Round Review: Always on: What it's like being a twenty-something founder in the age of AI ↗</a></li></ul>",
+    "source": "Mind the Product",
+    "sourceUrl": "https://www.mindtheproduct.com/pm-has-never-held-still-alicia-dixon-at-mind-the-product-chicago-2026",
+    "tags": [
+      "Product Management",
+      "Outcomes",
+      "Risk"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-06-survey-vs-behavior-hidden-pain",
     "category": "plan",
     "date": "2026-12-06",

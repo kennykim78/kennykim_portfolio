@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-12-08-answer-without-source-is-a-bug",
+    "category": "ai",
+    "date": "2026-12-08",
+    "title": "출처 없는 AI 답변은 버그다 — VC의 Claude 도입기",
+    "rawTitle": "One confidently wrong answer can drive employees away from AI. Here's how a VC firm built its Claude integration around that risk",
+    "summary": "Draper Associates는 Claude를 사내 데이터에 연결하면서 정확도보다 '틀렸을 때 보이게 하는 설계'에 집중했습니다. 신뢰는 모델이 아니라 인용 계약과 권한 경계에서 나왔습니다.",
+    "bodyHtml": "<p>사내 AI 도구가 실패하는 방식은 대개 조용합니다. 사용자는 확신에 찬 오답을 한 번 겪으면 신고하지 않고 그냥 쓰지 않게 됩니다. VentureBeat에 실린 Draper Associates 사례는 이 '조용한 이탈'을 막기 위해 무엇을 설계했는지 구체적으로 보여 줍니다. 모델 성능 경쟁이 아니라 신뢰 설계가 도입 성패를 가른다는 점에서 AX 실무자에게 바로 쓸모 있는 글입니다.</p><blockquote>\"An answer without a source is a bug.\"<cite>VentureBeat</cite></blockquote><h3>무슨 일인가</h3><p>23억 달러를 운용하는 Draper Associates는 MCP 서버로 Claude를 CRM, 회의록 1,900건, 연락처 약 1만 5천 건, 시장 데이터에 연결했습니다. 모든 레코드는 원천 시스템·ID·링크·조회 시각을 달고 나오며, 서버가 레코드와 연결되지 않은 주장을 모델에 넘기기 전에 걸러 냅니다. 쓰기 기능은 몇 달간 막아 두었고, 이후에도 미리보기와 명시적 확인, 읽기 권한이 없는 전용 토큰, 로그 기록을 거치게 했습니다. 필자는 신뢰를 얻은 공을 모델 업그레이드가 아니라 이 읽기 전용 경계에 돌립니다.</p><h3>여러 시각</h3><p>같은 날 실린 다른 기고는 검증을 한 번이 아니라 계속해야 하는 이유를 더합니다.</p><ul><li><b>VentureBeat (자기개선 에이전트)</b> — 에이전트가 스스로 프롬프트·도구·하네스를 고쳐 쓰는 시대에는 출시 전 1회 안전 검토로 부족하며, 다른 모델 계열이 수행하는 루프 밖 평가를 지금 구축하라고 권합니다.</li></ul><h3>왜 중요한가</h3><p>두 글은 같은 결론을 가리킵니다. 평균 정확도는 사용자 눈에 보이지 않고, 보이는 것은 출처와 권한의 경계입니다. 검증을 모델의 선의에 맡기지 않고 서버와 외부 평가로 강제하는 구조가 있어야 오답이 나와도 신뢰가 무너지지 않습니다.</p><h3>실무 적용</h3><ul><li>RAG 응답 UI에 출처 링크와 조회 시각을 기본으로 노출합니다.</li><li>쓰기 도구는 미리보기·확인 단계와 최소 권한 토큰을 붙인 뒤에 엽니다.</li><li>평가는 다른 모델 계열이나 사람 검토로 루프 밖에 따로 둡니다.</li></ul><h3>Kenny의 관점</h3><p>AX 프로젝트에서 \"검색 품질을 더 올리자\"는 요청을 자주 받지만, 실제 이탈은 출처를 확인할 수 없는 한 번의 오답에서 시작됩니다. 프론트엔드 관점에서 인용 표시와 쓰기 확인 화면은 부가 기능이 아니라 핵심 기능입니다. 저는 도입 첫 단계를 읽기 전용으로 시작해 신뢰를 쌓고, 그 뒤에 권한을 넓히는 순서를 권합니다.</p><h3>출처</h3><ul><li><a href=\"https://venturebeat.com/orchestration/one-confidently-wrong-answer-can-drive-employees-away-from-ai-heres-how-a-vc-firm-built-its-claude-integration-around-that-risk\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">VentureBeat: One confidently wrong answer can drive employees away from AI ↗</a></li><li><a href=\"https://venturebeat.com/orchestration/when-ai-agents-rewrite-their-own-workflows-a-one-time-safety-review-is-no-longer-enough\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">VentureBeat: When AI agents rewrite their own workflows ↗</a></li></ul>",
+    "source": "VentureBeat",
+    "sourceUrl": "https://venturebeat.com/orchestration/one-confidently-wrong-answer-can-drive-employees-away-from-ai-heres-how-a-vc-firm-built-its-claude-integration-around-that-risk",
+    "tags": [
+      "AI Adoption",
+      "Trust",
+      "MCP"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-08-ai-acceptance-criteria-verification",
+    "category": "plan",
+    "date": "2026-12-08",
+    "title": "AI가 인수 조건을 검증할 때 — '완료' 대신 '검토 대기'",
+    "rawTitle": "What is the consensus on AI being used to test a work item against it's acceptance criteria and verify it's implemented correctly?",
+    "summary": "AI 에이전트에게 인수 조건 검증을 맡기는 팀이 늘고 있습니다. 테스터 커뮤니티는 실행은 에이전트에게, 릴리스 판단은 사람에게 남기라고 조언합니다.",
+    "bodyHtml": "<p>AI 에이전트가 Playwright로 화면을 직접 조작하며 기능이 인수 조건을 충족했는지 확인하는 팀이 생기고 있습니다. Ministry of Testing 커뮤니티에 올라온 이 질문은 테스터가 하던 검증을 에이전트가 대신할 때 무엇이 깨지는지를 실무자들이 구체적으로 토론한 기록입니다. 기획서의 인수 조건이 그대로 테스트 입력이 되는 만큼, 기획자와 QA 모두 주목할 주제입니다.</p><blockquote>\"until you know the agent's false-pass rate, 'ready for review' is safer than 'done.'\"<cite>Ministry of Testing Club</cite></blockquote><h3>무슨 일인가</h3><p>질문자의 회사는 스킬과 Playwright CLI로 에이전트가 작업 항목을 검증하게 했지만, 에이전트가 쏟아내는 긴 설명을 아무도 읽지 않고, 상위 레이어보다 단위 테스트를 선호하는 문제가 생겼습니다. 답변자들은 먼저 \"그 인수 조건은 누가 썼는가\"를 묻습니다. 가장 구체적인 제안은 에이전트 실행과 릴리스 권한을 분리하고, 조건마다 통과·실패·불확실과 실제 경로, 최종 상태, 추적 로그를 한 줄로 남기는 방식입니다. 코드와 검증을 모두 AI가 쓰면 맹점이 겹치므로 독립적으로 정의한 부정 케이스를 최소 하나 두자는 의견도 나왔습니다.</p><h3>여러 시각</h3><p>같은 커뮤니티의 다른 글은 같은 문제를 테스트 작성 쪽에서 봅니다.</p><ul><li><b>Ministry of Testing Club (AI 테스트 작성 토론)</b> — 사람이 쓴 '왜'가 없는 AI 생성 테스트는 부채라고 보고, 자가 치유 도구가 셀렉터를 몰래 바꿔 잘못된 클릭을 3주간 통과시킨 사례를 공유합니다.</li><li><b>Ministry of Testing (12월 인사이트)</b> — 검색 요약 기준으로, AI는 초안과 반복을 맡고 무엇을 테스트할지와 릴리스 결정은 사람이 쥐어야 하며, 초록색 파이프라인은 결정이 아니라 증거라고 정리합니다.</li></ul><h3>왜 중요한가</h3><p>AI 검증의 위험은 실패가 아니라 틀린 통과입니다. 오탐률을 모르는 상태에서 에이전트에게 '완료' 권한을 주면 품질 책임이 조용히 사라집니다. 결국 인수 조건의 품질과 결과 보고 형식이 AI 검증의 신뢰도를 결정합니다.</p><h3>실무 적용</h3><ul><li>인수 조건을 기계가 판정할 수 있는 문장으로 쓰고, 조건마다 '왜'를 한 줄 붙입니다.</li><li>에이전트 결과는 조건별 한 줄 표로 받고, '불확실'은 반드시 사람이 봅니다.</li><li>에이전트는 항목을 재오픈할 수 있지만 '완료' 처리는 사람만 하도록 워크플로를 나눕니다.</li></ul><h3>Kenny의 관점</h3><p>기획과 QA를 함께 해 보면 버그의 상당수는 코드보다 모호한 인수 조건에서 나옵니다. AI 검증이 늘수록 기획서는 사람이 읽는 문서이자 에이전트가 실행하는 명세가 됩니다. 저는 에이전트 도입 전에 인수 조건 템플릿과 결과 보고 형식부터 정비하는 것이 가장 비용 대비 효과가 크다고 봅니다.</p><h3>출처</h3><ul><li><a href=\"https://club.ministryoftesting.com/t/what-is-the-consensus-on-ai-being-used-to-test-a-work-item-against-its-acceptance-criteria-and-verify-its-implemented-correctly/87764\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Ministry of Testing Club: AI being used to test a work item against its acceptance criteria ↗</a></li><li><a href=\"https://club.ministryoftesting.com/t/where-would-you-trust-an-ai-to-write-your-tests-and-where-absolutely-not/87298\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Ministry of Testing Club: Where would you trust an AI to write your tests ↗</a></li><li><a href=\"https://www.ministryoftesting.com/insights/ai-assisted-testing-where-ai-helps-quality-engineering-and-where-human-judgement-still-matters\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Ministry of Testing: AI-assisted testing — where human judgement still matters ↗</a></li></ul>",
+    "source": "Ministry of Testing",
+    "sourceUrl": "https://club.ministryoftesting.com/t/what-is-the-consensus-on-ai-being-used-to-test-a-work-item-against-its-acceptance-criteria-and-verify-its-implemented-correctly/87764",
+    "tags": [
+      "AI Testing",
+      "Acceptance Criteria",
+      "QA Strategy"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-07-css-vs-javascript-animation-native-first",
     "category": "design",
     "date": "2026-12-07",

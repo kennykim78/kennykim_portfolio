@@ -1,5 +1,39 @@
 [
   {
+    "id": "2026-12-09-css-random-shapes",
+    "category": "design",
+    "date": "2026-12-09",
+    "title": "CSS random()로 만드는 매번 다른 도형, 핵심은 절제",
+    "rawTitle": "Let's Create random() CSS Shapes",
+    "summary": "CSS-Tricks가 새 random() 함수로 clip-path 도형을 만드는 법을 정리했습니다. 무작위를 범위·단계·공유 키로 통제해야 쓸 만한 결과가 나온다는 것이 요지입니다.",
+    "bodyHtml": "<p>이제 CSS만으로 새로고침할 때마다 모양이 바뀌는 도형을 만들 수 있습니다. Temani Afif가 CSS-Tricks에 쓴 글은 새 <code>random()</code> 함수를 <code>clip-path</code>와 조합해 삼각형부터 물결 구분선, 블롭까지 단계별로 만들어 봅니다. 그동안 JavaScript나 SVG 생성기가 맡던 장식 영역이 스타일시트 안으로 들어온다는 점에서 주목할 만합니다. 다만 글이 강조하는 것은 무작위성 자체보다 그것을 다루는 규칙입니다.</p><blockquote>\"The first rule when working with random is to avoid going full random.\"<cite>CSS-Tricks</cite></blockquote><h3>무슨 일인가</h3><p>모든 꼭짓점에 0~100% 범위를 주면 찌그러진 결과가 나오므로, 점마다 자기 구역을 정해 주는 것이 출발점입니다. 같은 값을 여러 곳에서 써야 할 때는 <code>@property</code>로 변수를 등록하거나 <code>random(--y, 75%, 100%)</code>처럼 이름 붙인 키를 쓰고, <code>element-scoped</code>로 공유 범위를 요소 하나로 좁힐 수 있습니다. 네 번째 인자인 step을 주면 값이 일정 배수로만 나와 인접한 점이 겹치는 일을 막습니다. 저자는 반복되는 좌표 코드가 길다는 한계도 인정하며 CSS 반복 문법이 오면 짧아질 것이라고 봅니다.</p><h3>여러 시각</h3><p>같은 주에 Codrops에는 같은 문제를 GPU 쪽에서 푼 사례가 실렸습니다.</p><ul><li><b>Codrops</b> — Propagande 스튜디오는 Three.js와 TSL로 보로노이 패턴·해칭·노이즈를 섞은 잉크 질감 셰이더를 만들었습니다. 모든 파라미터를 유니폼과 작은 텍스처로 빼서 다시 컴파일하지 않고 변주하고, 노이즈 계산을 저해상도로 돌려 성능을 지켰습니다. CSS의 범위·단계 제약처럼 여기서도 '통제된 무작위'가 품질을 결정합니다.</li></ul><h3>왜 중요한가</h3><p>생성형 장식은 브랜드에 생기를 주지만 그동안은 스크립트 의존성과 성능 비용이 따라왔습니다. 선언형 CSS로 들어오면 서버 렌더링 HTML에서도 바로 동작하고 유지보수 주체도 디자이너 쪽으로 옮겨 갑니다. 반대로 매번 결과가 다르다는 것은 시각 회귀 테스트와 접근성 점검이 어려워진다는 뜻이기도 합니다. 그래서 범위와 단계로 결과 공간을 설계하는 능력이 새 핵심 역량이 됩니다.</p><h3>실무 적용</h3><ul><li>섹션 구분선·배경 블롭처럼 정보가 없는 장식부터 <code>random()</code>을 시험하고, 미지원 브라우저용 고정 도형을 기본값으로 둡니다.</li><li>디자인 토큰에 '허용 범위·단계'를 정의해 무작위 결과가 브랜드 그리드를 벗어나지 않게 합니다.</li><li>시각 회귀 테스트에서는 공유 키나 고정 값으로 결과를 묶어 스냅샷이 흔들리지 않게 합니다.</li></ul><h3>Kenny의 관점</h3><p>프론트엔드에서 '매번 다른 화면'은 늘 QA와 부딪히는 요구였습니다. <code>random()</code>은 그 요구를 CSS 안으로 가져오되, 범위·단계·스코프라는 손잡이도 함께 줍니다. 저는 이것을 무작위 기능이라기보다 제약을 설계하는 도구로 봅니다. 장식 레이어에만 쓰고 레이아웃과 텍스트에는 쓰지 않는 원칙부터 팀에 정해 두길 권합니다.</p><h3>출처</h3><ul><li><a href=\"https://css-tricks.com/random-css-shapes/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">CSS-Tricks: Let's Create random() CSS Shapes ↗</a></li><li><a href=\"https://tympanus.net/codrops/2026/12/03/procedural-organic-texture/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Codrops: Building a Procedural &amp; Organic Texture Shader with Three.js and TSL ↗</a></li></ul>",
+    "source": "CSS-Tricks",
+    "sourceUrl": "https://css-tricks.com/random-css-shapes/",
+    "tags": [
+      "CSS",
+      "Generative Design",
+      "clip-path"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-09-nano-banana-3-layered-images",
+    "category": "ai",
+    "date": "2026-12-09",
+    "title": "레이어로 쪼개고 SVG로 내보내는 Nano Banana 3",
+    "rawTitle": "Google's Nano Banana 3 is here and now lets you spot-edit AI images, upscale to 8K, and export SVGs via API",
+    "summary": "Google의 Nano Banana 3는 이미지를 편집 가능한 레이어로 분해하고 SVG로 내보냅니다. 생성 모델이 편집 도구 영역으로 들어왔지만, 벤더 평가 수치는 따로 검증해야 합니다.",
+    "bodyHtml": "<p>이미지 생성 AI의 경쟁 축이 '얼마나 잘 그리나'에서 '얼마나 고칠 수 있나'로 옮겨 가고 있습니다. VentureBeat에 따르면 Google DeepMind는 Nano Banana 3를 내놓으며 평평한 이미지를 배경·객체·텍스트 레이어로 나누고 가려진 부분까지 채우는 장면 분해 기능을 전면에 세웠습니다. 투명 배경, HEX 색상과 폰트 지정, 편집 가능한 SVG 출력, 8K 업스케일까지 더해 디자인 도구의 영역을 정면으로 겨냥합니다. 디자이너와 프론트엔드 개발자의 작업 흐름이 직접 바뀔 수 있는 발표입니다.</p><blockquote>\"…collapse multi-step multimedia pipelines…\"<cite>VentureBeat</cite></blockquote><h3>무슨 일인가</h3><p>모델 카드는 이 모델이 Gemini 3.6 Flash를 기반으로 한다고 밝히며, 표준 요금은 1K 이미지당 약 0.0336달러, 배치 모드는 그 절반입니다. Adobe Firefly, Figma Weave, ComfyUI, Unreal Engine이 출시 파트너로 참여했고 모든 출력에는 SynthID와 C2PA 출처 메타데이터가 붙습니다. Google 내부 휴먼 Elo 평가에서는 레이어 SVG와 레이어 분해에서 OpenAI 경쟁 모델을 앞섰지만 색상 제어에서는 뒤졌습니다. 1K 출력의 작은 글자가 흐려지는 문제도 알려진 한계로 적혀 있습니다.</p><h3>여러 시각</h3><p>이 수치를 어떻게 읽어야 할지는 Anthropic의 최근 글이 힌트를 줍니다.</p><ul><li><b>Anthropic</b> — Jared Kaplan은 단일 지표, 특히 사전학습 손실만으로는 모델 능력을 제대로 잴 수 없다고 지적하며 종합 능력·회피 능력·연구 가속 같은 여러 축을 함께 보자고 제안합니다. 벤더가 고른 몇 개 항목의 Elo 우위만으로 '더 나은 모델'이라 판단하기 어렵다는 점과 맞닿아 있습니다.</li></ul><h3>왜 중요한가</h3><p>레이어와 SVG 출력은 생성 결과를 '완성된 그림'이 아니라 '고칠 수 있는 소재'로 바꿉니다. 시안 제작, 배너 변형, 아이콘 초안처럼 반복 비용이 큰 작업이 API 한 번으로 줄어들 수 있습니다. 동시에 출처 메타데이터가 기본으로 붙으면서 생성 이미지의 사내 사용 기준을 마련해야 할 시점도 앞당겨졌습니다. 다만 공개된 비교는 모두 Google 자체 평가라는 점을 기억해야 합니다.</p><h3>실무 적용</h3><ul><li>SVG 출력은 그대로 쓰지 말고 경로 최적화와 접근성 속성(title, role) 보강을 파이프라인에 넣습니다.</li><li>도입 전 자사 브랜드 색상·폰트로 작은 평가 세트를 만들어 색상 제어와 작은 글자 품질을 직접 확인합니다.</li><li>C2PA 메타데이터를 CMS 업로드 단계에서 보존하고 생성 이미지 표기 정책을 정합니다.</li></ul><h3>Kenny의 관점</h3><p>AX 프로젝트에서 이미지 생성은 늘 '마지막 10% 수정'에서 막혔습니다. 레이어 분해와 SVG 출력은 바로 그 구간을 겨냥한 기능이라 실무 체감이 클 것입니다. 하지만 벤치마크 우위는 우리 데이터에서 다시 증명해야 하는 가설일 뿐입니다. 저는 모델을 바꾸기 전에 팀 고유의 평가 세트부터 갖추길 권합니다.</p><h3>출처</h3><ul><li><a href=\"https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">VentureBeat: Google's Nano Banana 3 is here ↗</a></li><li><a href=\"https://www.anthropic.com/research/measuring-capabilities-pacing-frontier\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Anthropic: Measuring model capabilities for pacing the frontier ↗</a></li></ul>",
+    "source": "VentureBeat",
+    "sourceUrl": "https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api",
+    "tags": [
+      "Generative AI",
+      "Image Editing",
+      "Evaluation"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-08-answer-without-source-is-a-bug",
     "category": "ai",
     "date": "2026-12-08",
